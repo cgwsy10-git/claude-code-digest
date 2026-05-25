@@ -1,2 +1,571 @@
 <!DOCTYPE html>
-<html lang="ja"><head><meta charset="UTF-8"><title>Claude Code X話題まとめ</title></head><body><h1>Claude Code X話題まとめ</h1><p>毎朝9時に更新されます。</p></body></html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Claude Code X話題まとめ</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Hiragino Sans', 'Noto Sans JP', sans-serif;
+      background: #f7f8fa;
+      color: #222;
+      line-height: 1.6;
+    }
+    header {
+      background: #fff;
+      border-bottom: 3px solid #e94560;
+      padding: 24px 0 16px;
+      text-align: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+    }
+    header h1 {
+      font-size: 1.7rem;
+      font-weight: 800;
+      color: #e94560;
+      letter-spacing: -0.5px;
+    }
+    header .subtitle {
+      font-size: 0.85rem;
+      color: #888;
+      margin-top: 4px;
+    }
+    .container {
+      max-width: 900px;
+      margin: 32px auto;
+      padding: 0 16px;
+    }
+    .section-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #fff;
+      background: #e94560;
+      padding: 8px 18px;
+      border-radius: 8px 8px 0 0;
+      margin-top: 36px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .section-title .emoji { font-size: 1.2rem; }
+    .cards {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      background: #fff;
+      border: 1.5px solid #e0e0e0;
+      border-top: none;
+      border-radius: 0 0 10px 10px;
+      padding: 16px;
+    }
+    .card {
+      background: #fafafa;
+      border: 1px solid #e8e8e8;
+      border-radius: 8px;
+      padding: 14px 16px;
+      transition: box-shadow 0.15s;
+    }
+    .card:hover {
+      box-shadow: 0 2px 12px rgba(233,69,96,0.1);
+      border-color: #e94560;
+    }
+    .card-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+      flex-wrap: wrap;
+    }
+    .lang-badge {
+      font-size: 0.75rem;
+      padding: 2px 8px;
+      border-radius: 99px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .lang-jp { background: #fff0f3; color: #e94560; border: 1px solid #e94560; }
+    .lang-en { background: #f0f4ff; color: #3a5fcd; border: 1px solid #3a5fcd; }
+    .author {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: #333;
+    }
+    .card-body {
+      font-size: 0.92rem;
+      color: #444;
+      margin-bottom: 8px;
+    }
+    .card-link a {
+      font-size: 0.8rem;
+      color: #e94560;
+      text-decoration: none;
+      word-break: break-all;
+    }
+    .card-link a:hover { text-decoration: underline; }
+    .card-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      background: #f5f5f5;
+      color: #777;
+      border-radius: 4px;
+      padding: 1px 6px;
+      margin-left: 4px;
+    }
+    .highlight {
+      background: #fff5f7;
+      border-left: 3px solid #e94560;
+    }
+    .stats-bar {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      background: #fff;
+      border: 1.5px solid #e0e0e0;
+      border-radius: 10px;
+      padding: 16px 20px;
+      margin: 24px 0 0;
+    }
+    .stat {
+      flex: 1;
+      min-width: 150px;
+      text-align: center;
+    }
+    .stat .num {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: #e94560;
+    }
+    .stat .label {
+      font-size: 0.78rem;
+      color: #888;
+    }
+    footer {
+      text-align: center;
+      padding: 32px 16px 20px;
+      font-size: 0.8rem;
+      color: #aaa;
+      border-top: 1px solid #eee;
+      margin-top: 48px;
+    }
+    footer strong { color: #e94560; }
+    @media (max-width: 600px) {
+      header h1 { font-size: 1.3rem; }
+      .section-title { font-size: 0.95rem; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>🤖 Claude Code X話題まとめ</h1>
+  <div class="subtitle">2026年5月25日（月）更新 ｜ 過去24〜72時間のトレンドをピックアップ</div>
+</header>
+
+<div class="container">
+
+  <!-- 数字でみる -->
+  <div class="stats-bar">
+    <div class="stat">
+      <div class="num">$2.5B+</div>
+      <div class="label">Claude Code 年間換算収益</div>
+    </div>
+    <div class="stat">
+      <div class="num">2×</div>
+      <div class="label">5時間レート制限 (2026年初比)</div>
+    </div>
+    <div class="stat">
+      <div class="num">220,000+</div>
+      <div class="label">SpaceX提携GPU数 (NVIDIA)</div>
+    </div>
+    <div class="stat">
+      <div class="num">v2.1.150</div>
+      <div class="label">最新バージョン (2026/05/23)</div>
+    </div>
+  </div>
+
+  <!-- 新機能・アップデート -->
+  <div class="section-title">
+    <span class="emoji">🚀</span>新機能・アップデート情報
+  </div>
+  <div class="cards">
+
+    <div class="card highlight">
+      <div class="card-header">
+        <span class="lang-badge lang-en">🌐 英語</span>
+        <span class="author">@claudeai (Anthropic公式)</span>
+        <span class="card-tag">最重要</span>
+      </div>
+      <div class="card-body">
+        <strong>SpaceX提携でClaude Codeの制限が2倍に！</strong><br>
+        AnthropicがSpaceXと提携し、テキサス州メンフィスのColossus 1データセンター（300MW超・22万基超のNVIDIA GPU）へのアクセスを獲得。これにより、Pro・Max・Team・Enterprise全プランの5時間レート制限が2倍に。さらにピーク時間帯の制限低下も撤廃。Claude Opus APIのレート制限も大幅増加。Tier 1 APIユーザーは入力トークン/分が1,500%増、出力トークン/分が900%増。
+      </div>
+      <div class="card-link">
+        <a href="https://x.com/claudeai/status/2052060691893227611" target="_blank">🔗 x.com/claudeai/status/2052060691893227611</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <span class="lang-badge lang-jp">🇯🇵 日本語</span>
+        <span class="author">@kawaidesign (KAWAI)</span>
+        <span class="card-tag">速報解説</span>
+      </div>
+      <div class="card-body">
+        <strong>【速報】Claude Code制限2倍の意味〜図解でわかりやすく解説〜</strong><br>
+        SpaceX提携による制限緩和を図解付きで解説。Pro/Maxのピーク時間帯の制限廃止の影響についてわかりやすくまとめた投稿が話題に。日本ユーザーからも「やっと制限が気にならなくなる」という歓迎の声多数。
+      </div>
+      <div class="card-link">
+        <a href="https://note.com/kawaidesign/n/n72744d79a399" target="_blank">🔗 note.com/kawaidesign/n/n72744d79a399</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <span class="lang-badge lang-en">🌐 英語</span>
+        <span class="author">@claudeai (Anthropic公式)</span>
+        <span class="card-tag">新機能</span>
+      </div>
+      <div class="card-body">
+        <strong>Code with Claude 2026 ロンドン開催 ＆ 大型アップデート発表</strong><br>
+        Code with Claude 2026がロンドンで開催。新モデル発表は見送り、代わりに既存製品の大幅強化が一気に発表された。主な発表：①Routines（定期実行自動化）②Dreaming（エージェント自己学習）③Multi-Agent Orchestration強化④Outcomes機能⑤Code Review機能。
+      </div>
+      <div class="card-link">
+        <a href="https://x.com/claudeai/status/2056328149940543808" target="_blank">🔗 x.com/claudeai/status/2056328149940543808</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <span class="lang-badge lang-jp">🇯🇵 日本語</span>
+        <span class="author">note.com (窓の杜まとめ)</span>
+        <span class="card-tag">Routines</span>
+      </div>
+      <div class="card-body">
+        <strong>Claude Code Routines：完全自動化の新手法</strong><br>
+        プロンプト・リポジトリ・コネクターをひとまとめにして、スケジュール・GitHubイベント・API呼び出しで自動実行できる「Routines」がリサーチプレビューで公開。クラウドで動くためラップトップを開いたままにする必要なし。日本ユーザーからは「夜間バッチ処理に最高」の声。
+      </div>
+      <div class="card-link">
+        <a href="https://forest.watch.impress.co.jp/docs/news/2101693.html" target="_blank">🔗 forest.watch.impress.co.jp/docs/news/2101693.html</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <span class="lang-badge lang-jp">🇯🇵 日本語</span>
+        <span class="author">@tothinks (ひで｜AI時短ツール)</span>
+        <span class="card-tag">Dreaming</span>
+      </div>
+      <div class="card-body">
+        <strong>Claudeエージェントが「夢」で失敗から学ぶ？ Dreaming機能で完了率6倍</strong><br>
+        5月6日発表の「Claude Dreaming」機能を徹底解説。エージェントが過去のセッションをレビューして失敗パターンを学習・記憶を自動整理する機能。法律SaaSスタートアップHarveyでのA/Bテストで完了率が6倍になった実績も。確認は `/memory` コマンドで「Auto-dream:」の表示を確認。
+      </div>
+      <div class="card-link">
+        <a href="https://note.com/tothinks/n/ne69a63a2fbfa" target="_blank">🔗 note.com/tothinks/n/ne69a63a2fbfa</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <span class="lang-badge lang-en">🌐 英語</span>
+        <span class="author">@Cointelegraph</span>
+        <span class="card-tag">料金改定</span>
+      </div>
+      <div class="card-body">
+        <strong>6月15日から：有料プランにprogrammatic usage creditsが付与</strong><br>
+        6月15日より、有料Claude全プランにClaude Agent SDK・Claude Code GitHub Actionsなどのプログラムからの利用クレジットが毎月付与されることが発表。APIコストを気にせず自動化を試せるようになる。
+      </div>
+      <div class="card-link">
+        <a href="https://x.com/Cointelegraph/status/2054650608045482308" target="_blank">🔗 x.com/Cointelegraph/status/2054650608045482308</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <span class="lang-badge lang-en">🌐 英語</span>
+        <span class="author">@claudeai (Anthropic公式)</span>
+        <span class="card-tag">Security</span>
+      </div>
+      <div class="card-body">
+        <strong>Claude Code Security（脆弱性スキャン）がリサーチプレビューで公開</strong><br>
+        コードベースを自動スキャンして脆弱性を発見し、パッチを提案する「Claude Code Security」がリサーチプレビュー公開。従来ツールが見逃しがちな問題も検出し、人間のレビュー向けに修正案を出力する。
+      </div>
+      <div class="card-link">
+        <a href="https://x.com/claudeai/status/2024907535145468326" target="_blank">🔗 x.com/claudeai/status/2024907535145468326</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <span class="lang-badge lang-jp">🇯🇵 日本語</span>
+        <span class="author">@tothinks (ひで｜AI時短ツール)</span>
+        <span class="card-tag">期間限定</span>
+      </div>
+      <div class="card-body">
+        <strong>週次利用制限が50%増加（7月13日まで期間限定）</strong><br>
+        5月14日より週次利用制限が50%増加。7月13日までの期間限定。レート制限2倍と合わせてダブルの恩恵があると話題。日本ユーザーから「今がガンガン使うチャンス！」という投稿が続出。
+      </div>
+      <div class="card-link">
+        <a href="https://note.com/tothinks/n/ne489f28d6b01" target="_blank">🔗 note.com/tothinks/n/ne489f28d6b01</a>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Tips・使い方 -->
+  <div class="section-title">
+    <span class="emoji">💡</span>便利なTips・使い方
+  </div>
+  <div class="cards">
+
+    <div class="card highlight">
+      <div class="card-header">
+        <span class="lang-badge lang-jp">🇯🇵 日本語</span>
+        <span class="author">大原かほ（note）</span>
+        <span class="card-tag">デザイナー向け</span>
+      </div>
+      <div class="card-body">
+        <strong>デザイナーがClaude Codeを使い倒すための18のショートカット＆コマンド【2026年5月版】</strong><br>
+        スラッシュコマンド・CLIフラグ・キーボードショートカットの3レイヤーを使い分けることが生産性最大化の鍵。特に重要な4コマンド：<code>/compact</code>・<code>/context</code>・<code>/plan</code>・<code>/diff</code>。ショートカットは <kbd>Esc</kbd>（中断）・<kbd>Shift+Enter</kbd>（改行）が基本。
+      </div>
+      <div class="card-link">
+        <a href="https://note.com/ohara_designer/n/n3742df6f287b" target="_blank">🔗 note.com/ohara_designer/n/n3742df6f287b</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <span class="lang-badge lang-jp">🇯🇵 日本語</span>
+        <span class="author">新居 祐介（note）</span>
+        <span class="card-tag">非エンジニア活用</span>
+      </div>
+      <div class="card-body">
+        <strong>非エンジニアの僕がClaude CodeでXを自動運用している話</strong><br>
+        Supabase（DB）+ Node.jsスクリプトをClaude Codeと対話しながら構築。日曜夜にAIが翌週7日分の投稿ドラフトを自動生成し、月〜土は朝7時・昼12時・夜19時に自動投稿する仕組みを実現。プログラミング知識ゼロでも実装できると話題。
+      </div>
+      <div class="card-link">
+        <a href="https://note.com/yusuke77/n/n1aefe133be43" target="_blank">🔗 note.com/yusuke77/n/n1aefe133be43</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <span class="lang-badge lang-en">🌐 英語</span>
+        <span class="author">@ghumare64 (Rohit Ghumare)</span>
+        <span class="card-tag">エージェント開発</span>
+      </div>
+      <div class="card-body">
+        <strong>「2026年にClaude CodeでAIエージェントを構築するなら、ここから始めろ」</strong><br>
+        Managed Agents・Sub-Agents・Routinesを組み合わせたAIエージェント開発のベストプラクティスをまとめたスレッドが注目。「後で感謝する」という煽り文句と共に拡散中。
+      </div>
+      <div class="card-link">
+        <a href="https://x.com/ghumare64/status/2014052878508499186" target="_blank">🔗 x.com/ghumare64/status/2014052878508499186</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <span class="lang-badge lang-jp">🇯🇵 日本語</span>
+        <span class="author">チャエン（note）</span>
+        <span class="card-tag">総合ガイド</span>
+      </div>
+      <div class="card-body">
+        <strong>Claude Code完全入門ガイド（2.7万文字）｜Skills・SubAgents・月額400円活用術</strong><br>
+        創業者直伝のノウハウを含む超大型解説記事。Skills・SubAgents・SaaSの未来まで網羅。Claude MaxプランをOpus 4.6の大幅値下げ（前世代比67%削減）により月額400円台で使う方法も紹介。
+      </div>
+      <div class="card-link">
+        <a href="https://note.com/chaen_channel/n/n170fbfcd94bf" target="_blank">🔗 note.com/chaen_channel/n/n170fbfcd94bf</a>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- バグ報告・既知の問題 -->
+  <div class="section-title">
+    <span class="emoji">🐛</span>バグ報告・既知の問題
+  </div>
+  <div class="cards">
+
+    <div class="card highlight">
+      <div class="card-header">
+        <span class="lang-badge lang-en">🌐 英語</span>
+        <span class="author">The Register / SecurityWeek</span>
+        <span class="card-tag">重要セキュリティ</span>
+      </div>
+      <div class="card-body">
+        <strong>⚠️ サンドボックスバイパス脆弱性（SOCKS5 null-byte injection）が発覚・修正済み</strong><br>
+        v2.0.24〜v2.1.89（約130バージョン・5.5ヶ月間）に存在したゼロデイ。SOCKS5ホスト名へのnullバイト注入でallowlistをバイパスし、サンドボックス内の認証情報・ソースコードを外部サーバーに送信可能な状態だった。v2.1.90（4/1）で静かに修正済みだがCVEやセキュリティアドバイザリの発行なし。<strong>すぐに最新版へアップデートを（ `claude --version` で確認）。</strong>
+      </div>
+      <div class="card-link">
+        <a href="https://www.theregister.com/security/2026/05/20/even-claude-agrees-hole-in-its-sandbox-was-real-and-dangerous/5243662" target="_blank">🔗 theregister.com（詳細記事）</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <span class="lang-badge lang-en">🌐 英語</span>
+        <span class="author">Claude Code Changelog (v2.1.149)</span>
+        <span class="card-tag">修正済み</span>
+      </div>
+      <div class="card-body">
+        <strong>v2.1.149 (5/22)・v2.1.150 (5/23) バグ修正まとめ</strong><br>
+        ・フックがターミナルに書き込んでインタラクティブプロンプトを破損するバグを修正（フックはターミナルアクセスなしで実行されるよう変更）<br>
+        ・HTTP/SSE MCPサーバーが非プロトコルデータをストリームした際の無制限メモリ増加を修正（SSEフレームあたり16MB上限に）<br>
+        ・<code>/usage</code> コマンドで大型トランスクリプト履歴時に約2GBのメモリリークが発生するバグを修正<br>
+        ・<code>/goal</code> コマンドがhookブロック設定時に無音でハングするバグを修正<br>
+        ・<code>/diff</code> のスクロールにキーボード操作が追加
+      </div>
+      <div class="card-link">
+        <a href="https://code.claude.com/docs/en/changelog" target="_blank">🔗 code.claude.com/docs/en/changelog（公式チェンジログ）</a>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- コミュニティの反応・話題 -->
+  <div class="section-title">
+    <span class="emoji">💬</span>コミュニティの反応・話題
+  </div>
+  <div class="cards">
+
+    <div class="card">
+      <div class="card-header">
+        <span class="lang-badge lang-en">🌐 英語</span>
+        <span class="author">@simonw (Simon Willison)</span>
+        <span class="card-tag">成長速度</span>
+      </div>
+      <div class="card-body">
+        <strong>「Claude Codeの年間換算収益が$25億超。2026年初頭から2倍以上。週間アクティブユーザーも1月1日から2倍。」</strong><br>
+        Anthropicの発表数字を受け、Simon Willisonが「6週間で2倍は凄いが、年末年始の祝日補正では？」と問いかけ。コミュニティで活発な議論に。
+      </div>
+      <div class="card-link">
+        <a href="https://x.com/simonw/status/2022044549733056861" target="_blank">🔗 x.com/simonw/status/2022044549733056861</a>
+      </div>
+    </div>
+
+    <div class="card highlight">
+      <div class="card-header">
+        <span class="lang-badge lang-en">🌐 英語</span>
+        <span class="author">@HedgieMarkets</span>
+        <span class="card-tag">企業動向</span>
+      </div>
+      <div class="card-body">
+        <strong>Microsoftが社内Claude Codeライセンスをキャンセル・Uberは2026年AI予算を使い切り</strong><br>
+        「Microsoftは今週、トークン課金でコストが膨らんだとして社内Claude Codeライセンスをキャンセル。UberのCTOは2026年のAI予算全額を使い切ったと内部メモで警告」という投稿が拡散。信憑性は未確認だが業界関係者の間で議論を呼んでいる。
+      </div>
+      <div class="card-link">
+        <a href="https://x.com/HedgieMarkets/status/2057531661785628841" target="_blank">🔗 x.com/HedgieMarkets/status/2057531661785628841</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <span class="lang-badge lang-jp">🇯🇵 日本語</span>
+        <span class="author">livedoorニュース / 各日本メディア</span>
+        <span class="card-tag">競争激化</span>
+      </div>
+      <div class="card-body">
+        <strong>Microsoft、OpenAI各社の対抗策が相次ぐ</strong><br>
+        Claude Codeの週次制限50%増加発表に対し、OpenAIがCodexの2ヶ月無料提供でカウンター。Microsoftは社内をGitHub Copilot CLIへ移行中との情報も。AI Coding市場の覇権争いが激化している。日本のAI開発者コミュニティでも「どれを使うべきか」という議論が活発化。
+      </div>
+      <div class="card-link">
+        <a href="https://news.livedoor.com/topics/detail/31303299/" target="_blank">🔗 news.livedoor.com（詳細）</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <span class="lang-badge lang-en">🌐 英語</span>
+        <span class="author">@vinhnx (Vinh Nguyen)</span>
+        <span class="card-tag">カンファレンス</span>
+      </div>
+      <div class="card-body">
+        <strong>「Code with Claude London 2026：Opening Keynote」がYouTubeで公開</strong><br>
+        ロンドン開催のCode with Claude 2026の基調講演動画が公開され、コミュニティでシェアが拡大中。既存製品の全方位強化（Dreaming・Routines・Multi-Agent・Code Review等）の内容がリアルタイムで拡散された。
+      </div>
+      <div class="card-link">
+        <a href="https://x.com/vinhnx/status/2057100192646881569" target="_blank">🔗 x.com/vinhnx/status/2057100192646881569</a>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- その他の注目トピック -->
+  <div class="section-title">
+    <span class="emoji">📌</span>その他の注目トピック
+  </div>
+  <div class="cards">
+
+    <div class="card">
+      <div class="card-header">
+        <span class="lang-badge lang-en">🌐 英語</span>
+        <span class="author">Daniel San (@dani_avila7)</span>
+        <span class="card-tag">新UI機能</span>
+      </div>
+      <div class="card-body">
+        <strong>新機能「Accept with Changes」がリリース ─ ただしコンマ二重出力のバグも</strong><br>
+        Claude Codeの新機能「Accept with Changes」を初インタラクションで体験。完璧に動作したが2026年データが少なかったため2025年フォールバックに切り替えたところ、カンマが二重出力される (<code>,,</code>) バグを発見と報告。
+      </div>
+      <div class="card-link">
+        <a href="https://x.com/dani_avila7/status/2011477994284400862" target="_blank">🔗 x.com/dani_avila7/status/2011477994284400862</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <span class="lang-badge lang-jp">🇯🇵 日本語</span>
+        <span class="author">Uravation</span>
+        <span class="card-tag">チートシート</span>
+      </div>
+      <div class="card-body">
+        <strong>Claude Code全コマンドチートシート2026年版が公開</strong><br>
+        スラッシュコマンド・CLIフラグ・ショートカット完全一覧がまとめられた2026年版チートシートが公開。npmは2026年初頭に非推奨化され、ネイティブインストーラーの使用が推奨されていることも明記。Xでも「保存必須」と拡散中。
+      </div>
+      <div class="card-link">
+        <a href="https://start-link.jp/hubspot-ai/ai/claude-code-practice/claude-code-cheatsheet" target="_blank">🔗 start-link.jp（チートシート全文）</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <span class="lang-badge lang-jp">🇯🇵 日本語</span>
+        <span class="author">日経クロステック</span>
+        <span class="card-tag">将来展望</span>
+      </div>
+      <div class="card-body">
+        <strong>「Mythos」─ Anthropicが開発者会議、SpaceXと提携でClaude上限緩和</strong><br>
+        日本経済新聞グループが「Code with Claude 2026」を大きく取り上げ。AnthropicのSpaceXとの提携背景と、AI Coding市場での「Mythos」（神話）と称される急成長ぶりを解説。日本企業のClaude Code採用事例も紹介。
+      </div>
+      <div class="card-link">
+        <a href="https://xtech.nikkei.com/atcl/nxt/news/24/03210/" target="_blank">🔗 xtech.nikkei.com（日経クロステック）</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <span class="lang-badge lang-jp">🇯🇵 日本語</span>
+        <span class="author">Impress Watch</span>
+        <span class="card-tag">金融向け</span>
+      </div>
+      <div class="card-body">
+        <strong>アンソロピック、Claudeに金融機関向け新機能（市場調査・月次決算など）</strong><br>
+        銀行・保険・資産運用・フィンテック向けに10種類のClaudeエージェントテンプレートが公開。ピッチ作成・バリュエーションレビューなど実業務に即した内容。日本の金融機関での採用検討が増えると期待されている。
+      </div>
+      <div class="card-link">
+        <a href="https://www.watch.impress.co.jp/docs/news/2106565.html" target="_blank">🔗 watch.impress.co.jp（Impress Watch）</a>
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+<footer>
+  <p>Generated by <strong>Claude Code Remote Agent</strong> ｜ 情報収集日時: 2026-05-25</p>
+  <p style="margin-top:6px; font-size:0.75rem;">本ページはWebSearchによる自動収集情報をもとに生成されています。内容の正確性は各リンク先でご確認ください。</p>
+</footer>
+
+</body>
+</html>
